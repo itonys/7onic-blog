@@ -191,7 +191,7 @@
 | R-31 | Why Slack Showed a Gray Box: On-Demand OG Images | 사이트 4개를 Slack 에 공유했는데 디자인 시스템 사이트만 미리보기 이미지가 회색. 이미지 주소는 200 · 정상 PNG → 차이는 생성 방식: Edge 에서 요청마다 그림 (1.2~1.8초 · 캐시 MISS · content-length 없음) vs 나머지 3개는 정적 PNG. Slack 은 실패 결과를 저장해 같은 링크 재공유로는 안 바뀜 (`?v=2` 로 확인). `runtime = 'edge'` 만 빼도 여전히 요청 때 생성 — 메타데이터 이미지 경로는 레이아웃의 `generateStaticParams` 를 물려받지 않는 함정. 68개 × 3언어 = 204개 빌드 때 생성. 출처: 7onic ADR NEXTJS-16-UPGRADE 후속 2 · COMPLETED-FEATURES §S-3 (2026-11-11) |
 ---
 
-## Series 8 — Solo Builder (16편)
+## Series 8 — Solo Builder (17편)
 
 | # | 제목 | 핵심 내용 |
 |---|------|----------|
@@ -211,6 +211,7 @@
 | SB-14 | Why I Built Blog SaaS: It Started as My Own Pain | **블로그 교차게시가 귀찮아서 만든 자동화 스크립트가 SaaS가 된 과정.** 처음에는 7onic 홍보용 블로그였고, 수동 복붙에 지쳐서 스크립트 만들고, "나만 이런가?" 싶어서 SaaS로 확장. 진짜 유저 리서치는 본인이 쓰면서 하는 것. |
 | SB-15 | The Indie Hacker's 4-Question Filter for New Ideas | **새 서비스 아이디어 검증 체크리스트:** ① 내가 한 달에 최소 1번 불편한가 ② 지금 수동/비효율적인가 ③ 나 같은 사람이 더 있는가 ④ 기존 자산으로 만들 수 있는가. 4개 다 YES여야 착수. |
 | SB-16 | I Built the Product Before the Brand (초안 `product-before-the-brand.md`, draft — 공개 시 Solo Builder #2) | 보통은 브랜드 사이트가 먼저지만 7onic 은 반대. 경험에서 나온 문제 (디자인과 코드의 어긋남) 를 먼저 풀었고, 첫 프로젝트 (디자인 시스템) 가 완성된 뒤 — 로고를 만들 때 생각해 둔 브랜드화와 미리 확보해 둔 도메인으로 — 다음 경험을 위한 서비스를 담을 입구로 7onic.io 를 만들었다. 그 과정에서 7onic 이 "디자인 시스템" 에서 "작은 스튜디오" 로 바뀜 (블로그 About 문구 교체 2026-11-04). 출처: 유저 (2026-11-04) · 7onic.io 소개 문구 · ai-workspace `notes/agent-teamwork/case-7onic-io.md` 출시 절 (2026-11-03) |
+| SB-17 | Google Thinks My Brand Name Is a Typo | 반년이 지나도 "7onic design system" 검색에 본 사이트가 안 나옴. robots · sitemap · canonical · JSON-LD 는 전부 정상이고 `site:` 검색에는 나옴 → 색인이 아니라 해석 문제: 영어 화면은 "Including results for sonic", 결과에 "7 principles…" · Ionic · Sonic 이 섞임 (숫자 7 로 쪼개고 비슷한 철자로 넓힘). `intitle:` 로는 1건 정확히 나옴. 숫자로 시작하는 지어낸 이름의 비용 + 대응 (링크 문구를 "7onic Design System" 으로 통일 · README 없던 npm 패키지 2개 · 제3자 목록 등록) + 결과 추적 |
 
 ---
 
@@ -245,9 +246,9 @@
 | AI + Design | 18 |
 | CLI & Tooling | 14 |
 | Build & Release | 31 |
-| Solo Builder | 16 |
+| Solo Builder | 17 |
 | Accessibility | 13 |
-| **합계** | **151편** |
+| **합계** | **152편** |
 
 ---
 
