@@ -154,7 +154,7 @@
 
 ---
 
-## Series 7 — Build & Release (31편)
+## Series 7 — Build & Release (32편)
 
 | # | 제목 | 핵심 내용 |
 |---|------|----------|
@@ -189,6 +189,7 @@
 | R-29 | Tree-Shakable on Paper Only | 단일 ESM 번들은 forwardRef·cva·displayName 이 부수효과로 잡혀 Button 만 import 해도 라이브러리 90% 포함 (user-test 실측 552KB). 컴포넌트별 엔트리 + 공통 청크 분할로 248KB, `"use client"` banner 중복과 소스맵 보정, `bundle: false` 가 별칭 경로를 못 푸는 이유 |
 | R-30 | The Prop That Did Nothing: Auditing Docs Against Source | 문서 사이트 정합성 점검 (Props 표 허용 값 ↔ 소스·문구 속 개수 표기 52건 ↔ 실제 토큰·llms ↔ 문서·3개 언어 숫자 대조) 중 Breadcrumb `maxItems` 3개 prop 이 타입·문서·llms 에는 있지만 구현이 없고 `<nav>` 로 흘러가던 결함 발견. 「선언만 되고 쓰이지 않는 prop」 전 컴포넌트 검사 → 이 3개뿐. 구현 중 `map` + `<Fragment>` 로 렌더된 목록을 못 세던 함정을 브라우저 확인에서 발견. 정적 검사·import 검사가 모두 0 findings 여도 「동작」 은 직접 봐야 하는 이유. 출처: 7onic COMPLETED-FEATURES §Breadcrumb (2026-10-29) |
 | R-31 | Why Slack Showed a Gray Box: On-Demand OG Images | 사이트 4개를 Slack 에 공유했는데 디자인 시스템 사이트만 미리보기 이미지가 회색. 이미지 주소는 200 · 정상 PNG → 차이는 생성 방식: Edge 에서 요청마다 그림 (1.2~1.8초 · 캐시 MISS · content-length 없음) vs 나머지 3개는 정적 PNG. Slack 은 실패 결과를 저장해 같은 링크 재공유로는 안 바뀜 (`?v=2` 로 확인). `runtime = 'edge'` 만 빼도 여전히 요청 때 생성 — 메타데이터 이미지 경로는 레이아웃의 `generateStaticParams` 를 물려받지 않는 함정. 68개 × 3언어 = 204개 빌드 때 생성. 출처: 7onic ADR NEXTJS-16-UPGRADE 후속 2 · COMPLETED-FEATURES §S-3 (2026-11-11) |
+| R-32 | A Patch Release You Didn't Ship Broke Your Users' Build | 7onic 은 한 줄도 안 바꿨는데 CLI 로 차트를 받은 사용자의 `next build` 가 9일째 깨져 있었음. recharts 3.11.0 (마이너) 이 `fill` 을 `string` → `string \| RechartsFill` 로 넓혀, 그 값을 SVG `<rect fill>` · `<stop stopColor>` 에 넘기던 복사본이 타입 오류. 미리 빌드한 npm 패키지는 무사 (사용자 tsc 가 라이브러리 내부를 검사하지 않음) — 소스를 복사해 주는 배포 방식만 peer 의 타입 변경을 그대로 맞음. 발견 경로는 사내 DS 의 Dependabot 묶음 PR 실패. 대조군 (3.10.1 · 3.7.0) 으로 원인 고정 → `unknown` 을 받는 변환 함수로 모든 지원 버전에서 컴파일 · 운영 대 로컬 캡처 바이트 비교. smoke 가 못 잡은 이유: 직전 릴리스가 3.11 보다 먼저였음. 출처: 7onic COMPLETED-FEATURES Chart 래퍼 (2026-11-27, 0.3.21) |
 ---
 
 ## Series 8 — Solo Builder (17편)
@@ -245,10 +246,10 @@
 | Tailwind Guides | 11 |
 | AI + Design | 18 |
 | CLI & Tooling | 14 |
-| Build & Release | 31 |
+| Build & Release | 32 |
 | Solo Builder | 17 |
 | Accessibility | 13 |
-| **합계** | **152편** |
+| **합계** | **153편** |
 
 ---
 
