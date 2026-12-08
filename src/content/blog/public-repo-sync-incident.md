@@ -1,9 +1,9 @@
 ---
 title: "Build & Release #1: How Apple's rsync Update Nuked My Repo"
 description: >-
-  A macOS update silently swapped rsync. My public repo's git history vanished.
-  My first fix made it worse. Then I merged a bad commit without checking the
-  diff.
+  macOS swapped rsync for openrsync, which ignores --filter='P .git'. With
+  --delete-excluded, my repo's .git folder was deleted. My first fix made it
+  worse.
 pubDate: '2026-05-18T09:05:17.000Z'
 category: devops
 tags:

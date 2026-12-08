@@ -1,8 +1,8 @@
 ---
 title: 'Design to Code #6: When @theme inline Killed My Dark Mode'
 description: >-
-  7onic handles dark mode purely in CSS. One word from the Tailwind v4 migration
-  guide silently broke it for every v4 user. The fix was removing that word.
+  Dark mode toggles but colors stay light in Tailwind v4? @theme inline bakes
+  light hex values into every utility. The fix was deleting one word.
 pubDate: '2026-05-26T06:19:01.000Z'
 category: design-system
 tags:
