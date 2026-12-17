@@ -38,7 +38,7 @@
 
 ---
 
-## Series 2 — Token Deep Dive (13편)
+## Series 2 — Token Deep Dive (14편)
 
 > 디자인 토큰 파이프라인 — 실제 구현에서 나온 기술 심화
 
@@ -57,6 +57,7 @@
 | T-11 | Foreground Alias Generation: Bridging Figma and shadcn Naming | -text → -foreground 자동 변환 |
 | T-12 | The --color-foreground Trap: Why Tailwind v4 Internal Aliases Aren't for Raw CSS | 9개 *-foreground alias 는 Tailwind v4 의 text-*-foreground 클래스 생성용 *내부* 부산물 (shadcn 동일 패턴). raw CSS / arbitrary value / 코드 예제에 직접 노출 시 v3·standalone·no-Tailwind 환경에서 IACVT → light 모드 텍스트 불가시. distributed CSS 변수 선택 시 "어떤 import 조합에서도 정의 보장되는가" 가 유일 기준. Figma SSOT 직참조 (--color-text) 가 안전한 선택 |
 | T-13 | One Gray Scale, Two Modes: The Hidden Link We Removed | 회색 한 벌을 라이트·다크가 뒤집어 쓰던 구조의 문제 — 라이트 회색 상자(gray-100)를 바꾸면 다크 본문 글자가 같이 바뀌는 숨은 연결, 다크 회색 상자 위 보조 글자 대비 미달(다크 미달의 61%). 다크 전용 `gray-dark` 10단계 도입, 배경을 한 단계 어둡게, 다크 axe 3,737 → 552. 라이트 힌트는 "디자인은 시스템이 아니다" 판단으로 원래 값 유지 — 접근성 기준과 디자인 표현의 경계. 출처: 7onic ADR DARK-GRAY-SCALE (2026-10-29) |
+| T-14 | One Color, Your Brand: Shipping a Free Figma Kit from the Same Token File | Figma 커뮤니티 무료 스타터 킷 공개 (토큰 407개 · 컴포넌트 10개 · 라이트/다크). 코드의 `figma-tokens.json` 을 Figma 변수로 옮기고, primary 600 하나를 바꾸면 데모 전체가 따라오게 만든 구조. Figma 기본 내보내기가 한 번에 모드 하나만 저장하는 한계와, 407개 전체를 같은 형식의 JSON 으로 되돌려 `npx sync-tokens` 로 잇는 플러그인 (7onic Token Studio) 의 왕복 설계 |
 
 ---
 
@@ -241,7 +242,7 @@
 | 시리즈 | 편수 |
 |---|---|
 | Design to Code | 13 |
-| Token Deep Dive | 13 |
+| Token Deep Dive | 14 |
 | Component Anatomy | 22 |
 | Tailwind Guides | 11 |
 | AI + Design | 18 |
@@ -249,7 +250,7 @@
 | Build & Release | 32 |
 | Solo Builder | 17 |
 | Accessibility | 13 |
-| **합계** | **153편** |
+| **합계** | **154편** |
 
 ---
 
