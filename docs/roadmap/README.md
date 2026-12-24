@@ -4,12 +4,12 @@
 
 ---
 
-## 📊 현황 (2026-04-20)
+## 📊 현황 (2026-12-24)
 
 | 상태 | 수 | 폴더 |
 |------|----|------|
 | ⚙️ 진행 중 | 0 | `active/` |
-| 📋 계획 | 3 | `planned/` |
+| 📋 계획 | 4 | `planned/` |
 | ✅ 완료 | 0 | `done/` |
 
 블로그 K-1~K-6 런칭 완료는 7onic 개발 레포 `docs/roadmap/done/BLOG-PLAN.md`에 통합 기록.
@@ -24,6 +24,7 @@
 |------|------|-----------|
 | `planned/SEO-CROSS-POSTING-PLAN.md` | 교차배포 SEO 강화 (Original Post 링크, 메타 보강) | 기획 확정 후 |
 | `planned/PUBLISH-SCRIPT-HARDENING-PLAN.md` | `publish-post.ts` 강화 (타임아웃/재시도/에러 계층). **7onic Phase M-2 공통 lib 프로토타입** | 7onic BACKEND-RULES §1·§3·§10 적용 시 / Phase M-2 착수 시 |
+| `planned/SITE-FOLLOWUPS-2026-12-PLAN.md` | Astro 7 업데이트 검수에서 나온 후속 — Vercel npm 경고 2건 (F1) · 제목 중복 15쪽 (F2) · OG 제목 생략 7장 — 단어 중간 잘림 5 (F3) · 결정 기록 003 의 기존 후속 대조 | 유저 승인 후 (항목별) |
 | `planned/BLOG-SAAS-PLAN.md` | 블로그 → SaaS 확장 (장기 비전). **7onic Phase M-4 포트폴리오 2번째 후보** | 개인 블로그 누적 데이터 확보 후 |
 
 ---
